@@ -1,0 +1,53 @@
+
+// Gas Leakage Detection and Alert System
+// Arduino UNO + MQ-2 Gas Sensor
+
+const int gasSensor = A0;
+const int buzzer = 8;
+const int redLED = 9;
+const int greenLED = 10;
+
+// Example threshold: calibrate for your sensor
+const int gasThreshold = 400;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(buzzer, OUTPUT);
+  pinMode(redLED, OUTPUT);
+  pinMode(greenLED, OUTPUT);
+
+  digitalWrite(buzzer, LOW);
+  digitalWrite(redLED, LOW);
+  digitalWrite(greenLED, LOW);
+
+  Serial.println("Gas Leakage Detection System");
+  Serial.println("Warming up sensor...");
+  delay(20000);
+}
+
+void loop() {
+  int gasValue = analogRead(gasSensor);
+
+  Serial.print("Gas Sensor Value: ");
+  Serial.println(gasValue);
+
+  if (gasValue >= gasThreshold) {
+    // Gas level above threshold
+    digitalWrite(buzzer, HIGH);
+    digitalWrite(redLED, HIGH);
+    digitalWrite(greenLED, LOW);
+
+    Serial.println("WARNING: Gas level above threshold!");
+  }
+  else {
+    // Normal condition
+    digitalWrite(buzzer, LOW);
+    digitalWrite(redLED, LOW);
+    digitalWrite(greenLED, HIGH);
+
+    Serial.println("Status: Normal");
+  }
+
+  delay(500);
+}
